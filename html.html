@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evet mi, Hayır mı?</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        background: url('https://i.pinimg.com/originals/57/28/c7/5728c7dfe54b48ea13b3df413e78c418.jpg') no-repeat center center/cover;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+        overflow: hidden;
+        position: relative;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-600px) scale(1.5); opacity: 0; }
+    }
+    .heart {
+        position: absolute;
+        animation: float 6s linear infinite;
+    }
+
+    h1 {
+        background: rgba(0,0,0,0.4);
+        padding: 15px;
+        border-radius: 15px;
+        font-size: clamp(20px, 5vw, 40px);
+    }
+    button {
+        padding: 12px 24px;
+        font-size: clamp(16px, 4vw, 22px);
+        border-radius: 10px;
+        border: none;
+        margin: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .yes {
+        background-color: #28a745;
+        color: white;
+    }
+    .yes:hover {
+        background-color: #218838;
+        transform: scale(1.1);
+    }
+    .no {
+        background-color: #dc3545;
+        color: white;
+        position: relative;
+    }
+
+    #loveMessage {
+        display: none;
+        text-align: center;
+        animation: fadeIn 2s ease forwards;
+        padding: 0 15px;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.8);}
+        to {opacity: 1; transform: scale(1);}
+    }
+    #loveMessage h2 {
+        font-size: clamp(22px, 6vw, 50px);
+        margin-top: 20px;
+    }
+    #loveMessage p {
+        font-size: clamp(16px, 4vw, 24px);
+        max-width: 600px;
+        margin: 0 auto;
+        white-space: pre-line;
+    }
+
+    #ytplayer {
+        position: absolute;
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+</style>
+</head>
+<body>
+
+    <div id="questionArea">
+        <h1>Benimle çıkar mısın? 💕</h1>
+        <div>
+            <button class="yes" onclick="sayYes()">Evet</button>
+            <button class="no" onmouseover="moveNo()">Hayır</button>
+        </div>
+    </div>
+
+    <div id="loveMessage">
+        <h2 id="typewriterTitle"></h2>
+        <p id="typewriterText"></p>
+    </div>
+
+    <iframe id="ytplayer" src="" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+    const noBtn = document.querySelector('.no');
+    const questionArea = document.getElementById('questionArea');
+    const loveMessage = document.getElementById('loveMessage');
+    const titleEl = document.getElementById('typewriterTitle');
+    const textEl = document.getElementById('typewriterText');
+    const ytplayer = document.getElementById('ytplayer');
+
+    function moveNo() {
+        const x = Math.floor(Math.random() * 150) - 75;
+        const y = Math.floor(Math.random() * 150) - 75;
+        noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*20-10}deg)`;
+    }
+
+    function sayYes() {
+        questionArea.style.display = 'none';
+        loveMessage.style.display = 'block';
+        ytplayer.src = "https://www.youtube.com/embed/ZSf5NhV43ZM?autoplay=1&loop=1&playlist=ZSf5NhV43ZM";
+        typeWriter(titleEl, "💖 Evet dediğin için çok mutluyum! 💖", 50, () => {
+            typeWriter(textEl, "Seninle birlikte geçireceğimiz\nher anı sabırsızlıkla bekliyorum... 💕", 50);
+        });
+    }
+
+    function typeWriter(element, text, speed, callback) {
+        let i = 0;
+        function typing() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            } else if (callback) {
+                callback();
+            }
+        }
+        typing();
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        const colors = ["#ff4d6d", "#ff8fa3", "#ffc2d1", "#ffffff"];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
